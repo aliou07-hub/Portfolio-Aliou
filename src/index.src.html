@@ -17,11 +17,11 @@
 <main>
 <section class="hero" id="haut">
   <div class="hero-in">
-    <h1><span class="nm nm-a"><span>Aliou</span></span> <span class="nm nm-b"><span>Garga</span></span></h1>
+    <h1 aria-label="Aliou Garga"><span class="nm nm-a" aria-hidden="true"><span><i style="--i:0">A</i><i style="--i:1">l</i><i style="--i:2">i</i><i style="--i:3">o</i><i style="--i:4">u</i></span></span> <span class="nm nm-b" aria-hidden="true"><span><i style="--i:5">G</i><i style="--i:6">a</i><i style="--i:7">r</i><i style="--i:8">g</i><i style="--i:9">a</i></span></span></h1>
     <div class="ring" id="ring" aria-hidden="true">
-      <i><img src="img/cvats-s.webp" alt="" width="240" height="520"></i><i><img src="img/mosad-s.webp" alt="" width="240" height="520"></i><i><img src="img/gce-s.webp" alt="" width="240" height="520"></i><i><img src="img/flises-s.webp" alt="" width="240" height="520"></i><i><img src="img/hybride-s.webp" alt="" width="240" height="520"></i><i><img src="img/convert-s.webp" alt="" width="240" height="520"></i><i><img src="img/doigts-s.webp" alt="" width="240" height="520"></i><i><img src="img/sahel-s.webp" alt="" width="240" height="520"></i><i><img src="img/cave-s.webp" alt="" width="240" height="520"></i>
+      <i><img data-src="img/azoria-s.webp" alt="" width="240" height="520" decoding="async"></i><i><img data-src="img/mosad-s.webp" alt="" width="240" height="520" decoding="async"></i><i><img data-src="img/yamoo-s.webp" alt="" width="240" height="520" decoding="async"></i><i><img data-src="img/flises-s.webp" alt="" width="240" height="520" decoding="async"></i><i><img data-src="img/hybride-s.webp" alt="" width="240" height="520" decoding="async"></i><i><img data-src="img/cvats-s.webp" alt="" width="240" height="520" decoding="async"></i><i><img data-src="img/doigts-s.webp" alt="" width="240" height="520" decoding="async"></i><i><img data-src="img/sahel-s.webp" alt="" width="240" height="520" decoding="async"></i><i><img data-src="img/cave-s.webp" alt="" width="240" height="520" decoding="async"></i>
     </div>
-    <img class="me" src="img/aliou.webp" alt="[[Portrait d'Aliou Garga||Portrait of Aliou Garga]]" width="770" height="676" fetchpriority="high">
+    <img class="me" src="img/aliou.webp" srcset="img/aliou-p.webp 520w, img/aliou.webp 770w" sizes="(max-width:860px) 170px, 900px" alt="[[Portrait d'Aliou Garga||Portrait of Aliou Garga]]" width="770" height="676" fetchpriority="high">
     <div class="pitch">
       <p class="role">[[Développeur web et applications||Web and app developer]]</p>
       <p class="say">[[Je crée le site ou l'application qui amène des clients à votre entreprise.||I build the website or app that brings customers to your business.]]</p>
@@ -34,7 +34,7 @@
 </section>
 
 <section class="state">
-  <p class="words">[[J'ai commencé dans la banque, l'énergie et la logistique. J'y ai appris une chose : un outil doit faire gagner du temps, des clients ou de l'argent. C'est comme ça que je construis vos sites et vos applications.||I started out in banking, energy and logistics. I learned one thing there: a tool has to save time, win customers or make money. That is how I build your websites and apps.]]</p>
+  <div class="st-in"><p class="words">[[J'ai commencé dans la banque, l'énergie et la logistique. J'y ai appris une chose : un outil doit faire gagner du temps, des clients ou de l'argent. C'est comme ça que je construis vos sites et vos applications.||I started out in banking, energy and logistics. I learned one thing there: a tool has to save time, win customers or make money. That is how I build your websites and apps.]]</p></div>
 </section>
 
 <section class="work" id="projets">
@@ -64,17 +64,9 @@
         <li><h3>[[On met en ligne||We go live]]</h3><p>[[Vos clients commandent, vous recevez le message. Je reste disponible pour vos questions.||Your customers order, you get the message. I stay available for your questions.]]</p></li>
       </ol>
     </div>
-    <div class="make-r" aria-hidden="true">
-      <div class="demo" id="demo">
-        <div class="d-chat"><p class="in" style="--i:0">[[Bonjour Aliou, je vends des pagnes. Je veux un site.||Hello Aliou, I sell wax fabric. I want a website.]]</p><p class="out" style="--i:1">[[Avec plaisir. Comment vos clients commandent aujourd'hui ?||With pleasure. How do your customers order today?]]</p><p class="in" style="--i:2">[[Par statut WhatsApp. Je perds des commandes.||Through WhatsApp status. I lose orders.]]</p><p class="out" style="--i:3">[[Compris. Je prépare le plan.||Got it. I will prepare the plan.]]</p></div>
-        <div class="d-app">
-          <div class="bx b-bar"><span>[[Pagnes Nala||Nala Fabrics]]</span></div>
-          <div class="bx b-hero"><span>[[Le pagne qu'il vous faut||The fabric you need]]</span></div>
-          <div class="b-grid"><div class="bx w1"></div><div class="bx w2"></div><div class="bx w3"></div><div class="bx w4"></div></div>
-          <div class="bx b-cta"><span>[[Commander||Order now]]</span></div>
-        </div>
-        <div class="d-ping"><svg><use href="#i-wa"/></svg><span><b>[[Nouvelle commande||New order]]</b><small>[[Pagne Soleil, 6 yards||Sun fabric, 6 yards]]</small></span></div>
-      </div>
+    <div class="make-r">
+      <div class="tabs" id="tabs" role="group" aria-label="[[Choisir une activité||Choose a business]]">{{tabs}}</div>
+      <div class="demo" id="demo" aria-hidden="true">{{demos}}</div>
       <p class="demo-n">[[Exemple de démonstration||Demonstration example]]</p>
     </div>
   </div>
@@ -83,11 +75,11 @@
 <section class="serv" id="services">
   <h2>[[Ce que je construis pour vous||What I build for you]]</h2>
   <div class="acc">
-    <div class="ac"><h3><button type="button" aria-expanded="true"><span>[[Site vitrine||Business website]]</span></button></h3><div class="ac-b"><div><p>[[Vos services, votre adresse, vos photos et un bouton pour vous joindre. Rapide sur téléphone, même avec une connexion moyenne.||Your services, address, photos and a button to reach you. Fast on phones, even on an average connection.]]</p><a href="#devis" data-pick="site">[[Demander un prix||Ask for a price]]</a></div></div></div>
-    <div class="ac"><h3><button type="button" aria-expanded="false"><span>[[Boutique en ligne||Online shop]]</span></button></h3><div class="ac-b"><div><p>[[Votre catalogue en ligne jour et nuit. Le client choisit, commande par WhatsApp ou paie par Mobile Money.||Your catalogue online day and night. Customers choose, order on WhatsApp or pay with Mobile Money.]]</p><a href="#devis" data-pick="shop">[[Demander un prix||Ask for a price]]</a></div></div></div>
-    <div class="ac"><h3><button type="button" aria-expanded="false"><span>[[Application web||Web app]]</span></button></h3><div class="ac-b"><div><p>[[Comptes clients, abonnements, paiements, espace d'administration : un vrai produit, comme CvatsPro ou GCE Papers.||Customer accounts, subscriptions, payments, an admin area: a real product, like CvatsPro or GCE Papers.]]</p><a href="#devis" data-pick="app">[[Demander un prix||Ask for a price]]</a></div></div></div>
-    <div class="ac"><h3><button type="button" aria-expanded="false"><span>[[Application mobile||Mobile app]]</span></button></h3><div class="ac-b"><div><p>[[Une application que vos clients ou vos équipes gardent sur leur téléphone, pensée avec vous écran par écran.||An app your customers or teams keep on their phone, designed with you screen by screen.]]</p><a href="#devis" data-pick="app">[[Demander un prix||Ask for a price]]</a></div></div></div>
-    <div class="ac"><h3><button type="button" aria-expanded="false"><span>[[Portfolio et CV||Portfolio and CV]]</span></button></h3><div class="ac-b"><div><p>[[Une page qui montre votre travail, un CV qui passe les logiciels de recrutement et un profil LinkedIn soigné.||A page that shows your work, a CV that passes recruiting software and a polished LinkedIn profile.]]</p><a href="#devis" data-pick="cv">[[Demander un prix||Ask for a price]]</a></div></div></div>
+    <div class="ac"><h3><button type="button" aria-expanded="true"><span>[[Site vitrine||Business website]]</span></button></h3><div class="ac-b"><div><p>[[Vos services, votre adresse, vos photos et un bouton pour vous joindre. Rapide sur téléphone, même avec une connexion moyenne.||Your services, address, photos and a button to reach you. Fast on phones, even on an average connection.]]</p><a class="btn line" href="#devis" data-pick="site">[[Demander un prix||Ask for a price]]</a></div></div></div>
+    <div class="ac"><h3><button type="button" aria-expanded="false"><span>[[Boutique en ligne||Online shop]]</span></button></h3><div class="ac-b"><div><p>[[Votre catalogue en ligne jour et nuit. Le client choisit, commande par WhatsApp ou paie par Mobile Money.||Your catalogue online day and night. Customers choose, order on WhatsApp or pay with Mobile Money.]]</p><a class="btn line" href="#devis" data-pick="shop">[[Demander un prix||Ask for a price]]</a></div></div></div>
+    <div class="ac"><h3><button type="button" aria-expanded="false"><span>[[Application web||Web app]]</span></button></h3><div class="ac-b"><div><p>[[Comptes clients, abonnements, paiements, espace d'administration : un vrai produit, comme CvatsPro ou GCE Papers.||Customer accounts, subscriptions, payments, an admin area: a real product, like CvatsPro or GCE Papers.]]</p><a class="btn line" href="#devis" data-pick="app">[[Demander un prix||Ask for a price]]</a></div></div></div>
+    <div class="ac"><h3><button type="button" aria-expanded="false"><span>[[Application mobile||Mobile app]]</span></button></h3><div class="ac-b"><div><p>[[Une application que vos clients ou vos équipes gardent sur leur téléphone, pensée avec vous écran par écran.||An app your customers or teams keep on their phone, designed with you screen by screen.]]</p><a class="btn line" href="#devis" data-pick="app">[[Demander un prix||Ask for a price]]</a></div></div></div>
+    <div class="ac"><h3><button type="button" aria-expanded="false"><span>[[Portfolio et CV||Portfolio and CV]]</span></button></h3><div class="ac-b"><div><p>[[Une page qui montre votre travail, un CV qui passe les logiciels de recrutement et un profil LinkedIn soigné.||A page that shows your work, a CV that passes recruiting software and a polished LinkedIn profile.]]</p><a class="btn line" href="#devis" data-pick="cv">[[Demander un prix||Ask for a price]]</a></div></div></div>
   </div>
   <p class="budget">[[Petit commerce, freelance, étudiant ou entreprise : mes prix s'adaptent aux petits budgets.||Small shop, freelancer, student or company: my prices adapt to small budgets.]]</p>
 </section>
@@ -104,15 +96,23 @@
       <div><dt>[[Langues||Languages]]</dt><dd>[[Français et anglais||French and English]]</dd></div>
       <div><dt>[[Je travaille||I work]]</dt><dd>[[À distance ou sur place||Remotely or on site]]</dd></div>
     </dl>
-    <a class="txl" href="parcours.html">[[Vous recrutez ? Voir mon parcours, mes certificats et mon CV||Hiring? See my career, certificates and CV]]</a>
+    <a class="btn line" href="parcours.html">[[Vous recrutez ? Voir mon parcours, mes certificats et mon CV||Hiring? See my career, certificates and CV]]</a>
   </div>
 </section>
+
+<section class="certs" id="certificats">
+  <h2>[[Mes certifications||My certifications]]</h2>
+  <p class="c-in">[[Finance, conseil et intelligence artificielle. Touchez un certificat pour le lire en grand.||Finance, consulting and artificial intelligence. Tap a certificate to read it full size.]]</p>
+  <ul class="flow" id="flow">{{certs}}</ul>
+  <div class="c-nav"><button class="btn rnd" type="button" data-go="-1" aria-label="[[Certificat précédent||Previous certificate]]"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><p id="c-n" aria-live="off"></p><button class="btn rnd" type="button" data-go="1" aria-label="[[Certificat suivant||Next certificate]]"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+</section>
+<dialog aria-label="[[Certificat||Certificate]]"><img alt=""><button class="btn sun" type="button"><span>[[Fermer||Close]]</span></button></dialog>
 
 <section class="quote" id="devis">
   <div class="q-h">
     <h2>[[Parlez&#8209;moi de votre projet||Tell me about your project]]</h2>
     <p>[[J'étudie votre demande et je vous réponds avec un prix.||I study your request and reply with a price.]]</p>
-    <p class="direct"><a href="https://wa.me/237698828298" target="_blank" rel="noopener noreferrer"><svg><use href="#i-wa"/></svg>+237 698 828 298</a><a href="mailto:aliougargaaboubikr@gmail.com"><svg><use href="#i-mail"/></svg>aliougargaaboubikr@gmail.com</a></p>
+    <p class="direct"><a class="btn line" href="https://wa.me/237698828298" target="_blank" rel="noopener noreferrer"><svg><use href="#i-wa"/></svg>+237 698 828 298</a><a class="btn line" href="mailto:aliougargaaboubikr@gmail.com"><svg><use href="#i-mail"/></svg>aliougargaaboubikr@gmail.com</a></p>
   </div>
   <form id="qform" novalidate>
     <fieldset id="f-type"><legend>[[Que voulez-vous créer ? *||What do you want to create? *]]</legend>
@@ -139,7 +139,7 @@
       </div>
       <div class="chips have"><label><input type="checkbox" name="have"><span>[[J'ai un logo||I have a logo]]</span></label><label><input type="checkbox" name="have"><span>[[J'ai des photos||I have photos]]</span></label><label><input type="checkbox" name="have"><span>[[J'ai mes textes||I have my texts]]</span></label><label><input type="checkbox" name="have"><span>[[J'ai un nom de domaine||I have a domain name]]</span></label></div>
     </details>
-    <div class="send"><button class="btn ink" type="submit" data-send="wa"><svg><use href="#i-wa"/></svg><span>[[Envoyer sur WhatsApp||Send on WhatsApp]]</span></button><button class="btn line" type="submit" data-send="mail"><svg><use href="#i-mail"/></svg><span>[[Envoyer par e-mail||Send by email]]</span></button></div>
+    <div class="send"><button class="btn sun" type="submit" data-send="wa"><svg><use href="#i-wa"/></svg><span>[[Envoyer sur WhatsApp||Send on WhatsApp]]</span></button><button class="btn line" type="submit" data-send="mail"><svg><use href="#i-mail"/></svg><span>[[Envoyer par e-mail||Send by email]]</span></button></div>
     <p class="ok" id="f-ok" role="status" aria-live="polite"></p>
     <p class="hint">[[Votre demande s'ouvre dans WhatsApp ou votre messagerie, prête à envoyer. Rien n'est enregistré sur ce site.||Your request opens in WhatsApp or your email app, ready to send. Nothing is stored on this site.]]</p>
   </form>
@@ -153,6 +153,6 @@
 
 <nav class="dock" id="dock" aria-label="[[Sections||Sections]]"><a href="#projets">[[Projets||Projects]]</a><a href="#methode">[[Méthode||Process]]</a><a href="#services">Services</a><a class="go" href="#devis">[[Devis||Quote]]</a></nav>
 <script>window.T=/*T*/;</script>
-<script src="app.js?v"></script>
+<script>/*JS*/</script>
 </body>
 </html>

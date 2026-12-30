@@ -1,4 +1,8 @@
 export const projects=[
+{id:'laura',name:'Laura Keliane',url:'https://laure-keliane.vercel.app/',bg:'#edcdd1',fg:'#1b1e23',h:3380,mh:4200,shots:5,
+ kind:['Boutique de mode avec essayage','Fashion shop with a fitting room'],
+ d:['La cliente voit la tenue portée avant de commander. Elle change de robe et de couleur, compose son look, puis écrit sur WhatsApp.','Customers see the outfit worn before they order. They change dress and colour, build a look, then write on WhatsApp.'],
+ f:[['Cabine d\'essayage en ligne','Online fitting room'],['Penderie pour composer un look','Wardrobe to build a look'],['Message de commande déjà écrit','Order message already written']]},
 {id:'azoria',name:'Azoria Control',url:'https://azoriacontrol.com',bg:'#0a2342',fg:'#ffffff',h:1977,mh:1900,
  kind:['Suivi de chantier pour la diaspora','Building site monitoring for the diaspora'],
  d:['Pour les Camerounais qui vivent à l\'étranger et construisent au pays. Le site explique comment un inspecteur indépendant vérifie le chantier et les factures.','For Cameroonians who live abroad and build back home. The site explains how an independent inspector checks the building site and the invoices.'],

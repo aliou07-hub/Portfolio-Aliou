@@ -76,6 +76,8 @@ function scene(el,fn,mode){if(el) scenes.push({el:el,fn:fn,mode:mode,p:null})}
 function measure(){
   vh=innerHeight;vw=innerWidth;
   scenes.forEach(function(s){var r=s.el.getBoundingClientRect();s.top=r.top+scrollY;s.h=r.height;s.p=null});
+  if(projs) projs.forEach(function(o){o.room=null});
+  if(secs) secTop=secs.concat(quote).map(function(s){return s?s.getBoundingClientRect().top+scrollY:1e9});
   ringSize();
 }
 
@@ -96,8 +98,9 @@ function drawRing(now){
     var x=Math.cos(a),z=Math.sin(a),k=(z+1)/2;
     var s=(.62+.5*k)*(.3+.7*d)*(1+heroP*.5);
     cards[i].style.transform='translate3d('+(x*rx*grow*d).toFixed(1)+'px,'+((z*ry-(1-d)*-120)*grow+heroP*vh*.05).toFixed(1)+'px,0) perspective(900px) rotateY('+(-x*34).toFixed(1)+'deg) scale('+s.toFixed(3)+')';
-    cards[i].style.zIndex=z>0?20+Math.round(k*4):2+Math.round(k*4);
-    cards[i].style.opacity=clamp(d*3,0,1)*clamp((1-heroP)*3,0,1);
+    var c=cards[i],zi=(z>0?20:2)+Math.round(k*4),op=+(clamp(d*3,0,1)*clamp((1-heroP)*3,0,1)).toFixed(2);
+    if(zi!==c.zi) c.style.zIndex=c.zi=zi;
+    if(op!==c.op) c.style.opacity=c.op=op;
   }
 }
 /* the portrait first, then the nine sites one after the other */
@@ -126,15 +129,21 @@ if(hero&&!calm){
 $$('.also-g a').forEach(function(a,i){scene(a,function(p){var k=1-ease(seg(p,.05+i*.07,.8+i*.07));a.style.transform=k?'perspective(1100px) translateY('+(k*90).toFixed(1)+'px) rotateX('+(k*-26).toFixed(1)+'deg)':'none'},'enter')});
 
 /* projects: a laptop opens, the real site scrolls inside, the room takes the colour of the project */
-var work=$('.work'),stage=$('.stage'),projs=$$('.proj').map(function(el){return{el:el,bg:el.dataset.bg,lid:$('.lid',el),pho:$('.pho',el),dev:$('.dev',el),tx:$('.ptx',el),h:calm?null:$('h3',el),rolls:$$('[data-roll]',el),vis:null}});
-function bring(i){if(i.dataset.src){i.src=i.dataset.src;delete i.dataset.src}}
+var work=$('.work'),stage=$('.stage'),projs=$$('.proj').map(function(el){return{el:el,bg:el.dataset.bg,lid:$('.lid',el),pho:$('.pho',el),dev:$('.dev',el),tx:$('.ptx',el),h:calm?null:$('h3',el),rolls:$$('[data-roll]',el),shots:+el.dataset.shots||0,vis:null}});
+function bring(i){if(i.dataset.src){i.src=vw<=600?i.dataset.src.replace('.webp','p.webp'):i.dataset.src;delete i.dataset.src}}
 if(calm) $$('[data-roll]').forEach(function(i){i.loading='lazy';bring(i)});
 var P=projs.length,ticks=$('#ticks'),curTick=-1;
 if(ticks) projs.forEach(function(){ticks.appendChild(D.createElement('i'))});
+/* how far each picture can slide, in % of its height: read once, not at every frame */
+function room(o,im,j){if(!o.room) o.room=[];if(o.room[j]===undefined){var b=im.parentNode;o.room[j]=Math.max(0,1-b.clientHeight/(b.clientWidth*im.getAttribute('height')/im.getAttribute('width')||1))*100}return o.room[j]}
 function rgb(h){return[1,3,5].map(function(i){return parseInt(h.substr(i,2),16)})}
 var cols=projs.map(function(p){return rgb(p.bg)});
+/* screens stacked in one picture: the first and last changes slide, the dress changes on the spot */
+function shot(n,r){var x=Math.min(r*n,n-.001),k=Math.floor(x),slide=k===0||k===n-2;return (k+(slide&&k<n-1?soft(seg(x-k,.55,1)):0))/n*100}
+var LONG=.7;
 scene(work,function(p0){
-  var p=p0*(P-.12),i=clamp(Math.floor(p),0,P-1),t=p-i;
+  var p=p0*(P-.12+LONG);p=p<1+LONG?p/(1+LONG):p-LONG; /* the first project stays longer on screen */
+  var i=clamp(Math.floor(p),0,P-1),t=p-i;
   if(i<P-1){var k=soft(seg(t,.68,.96)),a=cols[i],b=cols[i+1];stage.style.backgroundColor='rgb('+a.map(function(v,j){return Math.round(v+(b[j]-v)*k)}).join(',')+')'}
   else stage.style.backgroundColor=projs[i].bg;
   projs.forEach(function(o,n){
@@ -149,8 +158,8 @@ scene(work,function(p0){
     o.lid.style.transform='rotateX('+(-88*(1-open)).toFixed(2)+'deg)';
     o.pho.style.transform='translate3d(0,'+((1-ease(seg(u,-.02,.24)))*130).toFixed(1)+'%,0) rotate('+((1-seg(u,-.02,.24))*14).toFixed(1)+'deg)';
     o.pho.style.opacity=seg(u,-.04,.06);
-    var roll=soft(seg(u,.14,.72));
-    o.rolls.forEach(function(im){var room=1-im.parentNode.clientHeight/(im.clientHeight||1);im.style.transform='translate3d(0,'+(-Math.max(0,room)*100*roll).toFixed(2)+'%,0)'});
+    var roll=o.shots?seg(u,.13,.72):soft(seg(u,.14,.72));
+    o.rolls.forEach(function(im,j){im.style.transform='translate3d(0,'+(o.shots?-shot(o.shots,roll):-room(o,im,j)*roll).toFixed(2)+'%,0)'});
     var tin=ease(seg(u,-.08,.1)),tout=lastOne?0:seg(u,.7,.84);
     o.tx.style.opacity=(tin*(1-tout)).toFixed(3);
     o.tx.style.transform='translate3d(0,'+((1-tin)*70-tout*70).toFixed(1)+'px,0)';
@@ -187,7 +196,7 @@ scene($('.ab-ph'),function(p){$('.ab-ph').style.setProperty('--r',(1-ease(p)).to
 
 /* one loop for everything */
 var dock=$('#dock'),dockLinks=dock?$$('a',dock):[],quote=$('#devis'),foot=$('.foot'),secs=['projets','methode','services','devis'].map(function(i){return D.getElementById(i)});
-var lastY=-1,fLast=0;
+var lastY=-1,fLast=0,secTop=[];
 function target(s,y){
   if(s.mode==='enter') return clamp((y+vh-s.top)/(vh*.85),0,1);
   var d=(y-s.top)/Math.max(1,s.h-vh);
@@ -195,9 +204,9 @@ function target(s,y){
 }
 function chrome(y){
   if(!dock) return;
-  var q=quote.getBoundingClientRect(),show=y>vh*.75&&q.top>vh*.55;
+  var show=y>vh*.75&&secTop[4]-y>vh*.55;
   dock.classList.toggle('on',show);dock.inert=!show;
-  var cur=null;secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<vh*.5) cur=i});
+  var cur=null;secs.forEach(function(s,i){if(secTop[i]-y<vh*.5) cur=i});
   dockLinks.forEach(function(a,i){a.classList.toggle('cur',i===cur&&i<3)});
 }
 function frame(now){

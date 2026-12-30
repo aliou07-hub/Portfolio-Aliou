@@ -1,5 +1,5 @@
 /* Keeps the site working on a bad connection: pages from the network when it answers fast enough, everything else from the phone. */
-var C='aliou-mxz1azdv',CORE=['./','anton.woff2','roboto.woff2','basker.woff2','courier.woff2'];
+var C='aliou-myal5ual',CORE=['./','tenor.woff2','albert.woff2'];
 self.addEventListener('install',function(e){self.skipWaiting();e.waitUntil(caches.open(C).then(function(c){return Promise.all(CORE.map(function(u){return c.add(u).catch(function(){})}))}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(n){return n.indexOf('aliou-')===0&&n!==C}).map(function(n){return caches.delete(n)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener('fetch',function(e){

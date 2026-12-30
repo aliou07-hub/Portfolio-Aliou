@@ -4,7 +4,7 @@ import fs from 'fs';import path from 'path';import {fileURLToPath} from 'url';
 const D=path.dirname(fileURLToPath(import.meta.url));const rd=f=>fs.readFileSync(path.join(D,f),'utf8');
 const {projects}=await import('./projects.mjs');
 const panels=projects.map((p,i)=>`
-<article class="proj" data-bg="${p.bg}" style="--fg:${p.fg};--pbg:${p.bg}" id="p-${p.id}">
+<article class="proj"${p.shots?` data-shots="${p.shots}"`:''} data-bg="${p.bg}" style="--fg:${p.fg};--pbg:${p.bg}" id="p-${p.id}">
   <div class="dev" aria-hidden="true">
     <div class="lap"><div class="lid"><div class="scr"><img data-roll data-src="img/${p.id}-d.webp" alt="" width="1080" height="${p.h}" decoding="async"></div></div><div class="deck"></div></div>
     <div class="pho"><div class="scr"><img data-roll data-src="img/${p.id}-m.webp" alt="" width="400" height="${p.mh}" decoding="async"></div></div>
